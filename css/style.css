@@ -54,6 +54,11 @@ h3 {
   line-height: var(--line-heading);
 }
 
+#home h1,
+main p {
+  word-break: keep-all;
+}
+
 h2 {
   margin-bottom: var(--space-lg);
   font-size: var(--text-heading);
@@ -188,6 +193,21 @@ button:disabled {
   font-size: var(--text-small);
 }
 
+#menu-toggle {
+  display: none;
+}
+
+@media not all and (min-width: 768px) {
+  #menu-toggle:enabled {
+    display: block;
+    min-height: 2.75rem;
+  }
+
+  #menu-toggle:enabled + #site-nav:not(.is-open) {
+    display: none;
+  }
+}
+
 #home {
   padding: var(--section-space) var(--page-gutter);
   border-block: 1px solid var(--blue-gray);
@@ -217,7 +237,6 @@ main > section + section:not(#about) {
 #about p {
   max-width: var(--reading-width);
   line-height: 1.9;
-  word-break: keep-all;
 }
 
 #skills li {
