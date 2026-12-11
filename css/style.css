@@ -27,6 +27,12 @@
   --radius: 0.75rem;
   --shadow: 0 0.4rem 1.25rem rgb(36 52 71 / 8%);
   --transition: 180ms ease;
+  --header-max-height: min(7rem, 40vh);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-max-height) + var(--space-xs));
 }
 
 * {
@@ -89,8 +95,8 @@ a {
 }
 
 .skip-link {
-  position: absolute;
-  z-index: 1;
+  position: fixed;
+  z-index: 3;
   top: var(--space-xs);
   left: var(--page-gutter);
   padding: var(--space-xs) var(--space-md);
@@ -111,12 +117,29 @@ main > section:not(#home) {
 }
 
 .site-header {
+  position: sticky;
+  z-index: 2;
+  top: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-xs) var(--space-md);
   padding-block: var(--space-md);
+  padding-inline: var(--space-xs);
+  max-height: var(--header-max-height);
+  overflow: auto;
+  background: var(--ivory);
+  transition: background-color var(--transition), box-shadow var(--transition);
+}
+
+.site-header.is-scrolled {
+  background: var(--beige);
+  box-shadow: var(--shadow);
+}
+
+.site-header.is-scrolled #site-nav a:is(:hover, :focus-visible) {
+  background: var(--ivory);
 }
 
 .site-header > a {
@@ -198,6 +221,10 @@ button:disabled {
 }
 
 @media not all and (min-width: 768px) {
+  html:has(.site-header :is(#menu-toggle:disabled, #site-nav.is-open)) {
+    --header-max-height: min(14rem, 50vh);
+  }
+
   #menu-toggle:enabled {
     display: block;
     min-height: 2.75rem;
@@ -205,6 +232,39 @@ button:disabled {
 
   #menu-toggle:enabled + #site-nav:not(.is-open) {
     display: none;
+  }
+}
+
+#back-to-top {
+  position: fixed;
+  z-index: 1;
+  right: var(--page-gutter);
+  bottom: var(--space-md);
+  min-height: 2.75rem;
+}
+
+#back-to-top:focus-visible {
+  outline-color: var(--ivory);
+  box-shadow: 0 0 0 6px var(--navy);
+}
+
+.has-entered-view {
+  animation: enter-view 320ms ease-out;
+}
+
+.has-entered-view:focus-within {
+  animation: none;
+}
+
+@keyframes enter-view {
+  from {
+    opacity: 0.75;
+    transform: translateY(0.375rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -389,5 +449,13 @@ main > section + section:not(#about) {
 @media (prefers-reduced-motion: reduce) {
   :root {
     --transition: 0s;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  .has-entered-view {
+    animation: none;
   }
 }
