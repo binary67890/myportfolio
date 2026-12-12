@@ -9,8 +9,16 @@
   };
   const emailPattern = /^[^\s@.]+(?:\.[^\s@.]+)*@(?:[a-z\d](?:[a-z\d-]*[a-z\d])?\.)+[a-z]{2,}$/i;
 
-  // 검사한 항목의 값과 오류, 테스트 전송 결과를 보관합니다.
-  const state = { values: {}, errors: {}, result: "" };
+  const button = form.querySelector('button[type="submit"]');
+  const messages = {
+    idle: "",
+    loading: "전송 중...",
+    success: "메시지가 정상적으로 접수되었습니다. 감사합니다.",
+    error: "메시지 전송에 실패했습니다. 잠시 후 다시 시도해 주세요."
+  };
+
+  // 검사한 값과 항목별 오류, 전송 상태를 관리합니다.
+  const state = { values: {}, errors: {}, status: "idle" };
 
   // 화면을 변경하지 않고 검사 결과만 반환합니다.
   function validateField(name, value) {
@@ -30,7 +38,11 @@
 
   // 같은 오류를 입력할 때마다 스크린 리더가 반복해서 읽지 않게 합니다.
   function renderForm() {
+    const loading = state.status === "loading";
+    button.disabled = loading;
+    button.textContent = loading ? messages.loading : "메시지 보내기";
     for (const field of fields) {
+      field.readOnly = loading;
       const error = state.errors[field.name] || "";
       const hint = form.querySelector("#" + field.name + "-error");
       field.classList.toggle("has-error", Boolean(error));
@@ -38,38 +50,66 @@
       else field.removeAttribute("aria-invalid");
       if (hint.textContent !== error) hint.textContent = error;
     }
-    if (status.textContent !== state.result) status.textContent = state.result;
+    const message = messages[state.status];
+    status.dataset.status = state.status;
+    if (status.textContent !== message) status.textContent = message;
   }
 
   // 입력 중에는 수정한 항목만 검사합니다.
   for (const field of fields) {
     field.addEventListener("input", () => {
-      state.result = "";
+      if (state.status === "loading") return;
+      state.status = "idle";
       updateField(field);
       renderForm();
     });
   }
 
+  // 검사를 통과한 세 필드만 전송하며, 실패한 요청은 자동으로 재시도하지 않습니다.
+  async function sendMessage() {
+    state.status = "loading";
+    renderForm();
+    try {
+      const body = new FormData();
+      for (const name of ["name", "email", "message"]) {
+        body.append(name, state.values[name]);
+      }
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body
+      });
+      if (!response.ok) throw new Error("Formspree HTTP " + response.status);
+
+      form.reset();
+      state.values = {};
+      state.errors = {};
+      state.status = "success";
+    } catch {
+      // 네트워크 및 HTTP 오류가 발생해도 작성한 내용은 유지합니다.
+      state.status = "error";
+    } finally {
+      renderForm();
+    }
+  }
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (state.status === "loading") return;
+
     fields.forEach(updateField);
     const firstInvalid = fields.find((field) => state.errors[field.name]);
     if (firstInvalid) {
-      state.result = "";
+      state.status = "idle";
       renderForm();
       firstInvalid.focus();
       return;
     }
 
-    // 서버 요청 없이 테스트 성공 시에만 입력값과 오류를 초기화합니다.
-    form.reset();
-    state.values = {};
-    state.errors = {};
-    state.result = "테스트 전송에 성공했습니다. 실제 이메일은 발송되지 않았습니다.";
-    renderForm();
+    sendMessage();
   });
 
   // 이벤트 연결 후에만 브라우저 기본 검사 대신 한글 오류 안내를 사용합니다.
   form.noValidate = true;
-  form.querySelector('button[type="submit"]').disabled = false;
+  renderForm();
 })();

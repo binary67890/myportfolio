@@ -89,9 +89,13 @@
       </dl>
 
       <h3 id="contact-form-title">메시지 보내기</h3>
-      <p id="contact-form-note">입력 내용을 확인하는 테스트용 폼입니다. 실제 이메일은 발송되지 않습니다.</p>
-      <noscript>JavaScript가 꺼져 있어 테스트 전송도 사용할 수 없습니다.</noscript>
-      <form id="contact-form" method="post" aria-labelledby="contact-form-title" aria-describedby="contact-form-note">
+      <p id="contact-form-note">
+        문의 처리를 위해 이름, 이메일, 메시지가 Formspree를 통해 전달됩니다.
+        민감한 개인정보는 입력하지 마세요.
+        <a href="https://formspree.io/legal/privacy-policy/">Formspree 개인정보 처리방침</a>
+      </p>
+      <noscript>JavaScript가 꺼져 있어 메시지를 보낼 수 없습니다.</noscript>
+      <form id="contact-form" action="https://formspree.io/f/mqpbpwbb" method="post" aria-labelledby="contact-form-title" aria-describedby="contact-form-note">
         <div>
           <label for="visitor-name">방문자 이름 (필수)</label>
           <input id="visitor-name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
@@ -110,7 +114,7 @@
           <p id="message-error" aria-live="polite"></p>
         </div>
 
-        <button type="submit" disabled>테스트 전송</button>
+        <button type="submit" disabled>메시지 보내기</button>
         <p id="contact-status" role="status" aria-live="polite"></p>
       </form>
     </section>

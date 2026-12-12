@@ -390,6 +390,7 @@ main > section + section:not(#about) {
 }
 
 #contact dl,
+#contact-form-note,
 #contact-form {
   max-width: var(--reading-width);
 }
@@ -456,8 +457,15 @@ main > section + section:not(#about) {
 }
 
 #contact-status {
-  color: var(--contact-success);
   font-weight: 700;
+}
+
+#contact-status[data-status="success"] {
+  color: var(--contact-success);
+}
+
+#contact-status[data-status="error"] {
+  color: var(--contact-error);
 }
 
 #contact-status:empty {
