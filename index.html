@@ -7,6 +7,7 @@
   <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
+  <script src="js/contact.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">본문 바로가기</a>
@@ -88,7 +89,8 @@
       </dl>
 
       <h3 id="contact-form-title">메시지 보내기</h3>
-      <p id="contact-form-note">메시지 전송 기능은 추후 제공할 예정입니다.</p>
+      <p id="contact-form-note">입력 내용을 확인하는 테스트용 폼입니다. 실제 이메일은 발송되지 않습니다.</p>
+      <noscript>JavaScript가 꺼져 있어 테스트 전송도 사용할 수 없습니다.</noscript>
       <form id="contact-form" method="post" aria-labelledby="contact-form-title" aria-describedby="contact-form-note">
         <div>
           <label for="visitor-name">방문자 이름 (필수)</label>
@@ -108,8 +110,8 @@
           <p id="message-error" aria-live="polite"></p>
         </div>
 
-        <button type="submit" disabled>보내기</button>
-        <div id="contact-form-error" role="alert"></div>
+        <button type="submit" disabled>테스트 전송</button>
+        <p id="contact-status" role="status" aria-live="polite"></p>
       </form>
     </section>
   </main>
