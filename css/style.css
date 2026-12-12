@@ -436,6 +436,7 @@ main > section + section:not(#about) {
   font-size: var(--text-small);
 }
 
+.featured-links,
 #github-repositories article > div {
   display: flex;
   flex-wrap: wrap;
@@ -445,11 +446,23 @@ main > section + section:not(#about) {
   border-top: 1px solid var(--border);
 }
 
+.featured-links a,
 #github-repositories a {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
   font-weight: 700;
+}
+
+.featured-links {
+  margin-top: var(--space-md);
+}
+
+.featured-links a:first-child {
+  padding-inline: var(--space-md);
+  border-radius: var(--radius);
+  background: var(--button);
+  color: var(--button-text);
 }
 
 #projects > h3 {

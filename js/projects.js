@@ -76,7 +76,9 @@
       if (!url) return;
       const link = element("a", label);
       link.href = url;
-      link.setAttribute("aria-label", `${label} · ${name}`);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.setAttribute("aria-label", `${label} · ${name} (새 탭)`);
       links.append(link);
     });
     if (links.childElementCount) card.append(links);
