@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>비나리 | 기술로 사람을 섬기다</title>
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -24,7 +25,11 @@
         <li><a href="#contact">연락처</a></li>
       </ul>
     </nav>
-    <button type="button" id="theme-toggle" aria-pressed="false" disabled>다크 모드</button>
+    <select id="theme-select" aria-label="화면 테마" autocomplete="off" hidden>
+      <option value="system">시스템</option>
+      <option value="light">라이트</option>
+      <option value="dark">다크</option>
+    </select>
   </header>
 
   <main id="main-content" tabindex="-1">
