@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
   <script src="js/contact.js" defer></script>
+  <script src="js/projects.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">본문 바로가기</a>
@@ -71,10 +72,12 @@
       </div>
 
       <h3>GitHub 저장소</h3>
-      <div id="github-repositories" class="project-grid">
-        <!-- GitHub API로 불러온 저장소 목록을 이 영역에 표시합니다. -->
-        <p>저장소 목록은 추후 공개할 예정입니다.</p>
-      </div>
+      <p id="projects-status" role="status" aria-live="polite" tabindex="-1"></p>
+      <button type="button" id="projects-retry" hidden>다시 시도</button>
+      <noscript>
+        <p>JavaScript가 꺼져 있습니다. <a href="https://github.com/binary67890">GitHub 프로필</a>에서 프로젝트를 확인하세요.</p>
+      </noscript>
+      <div id="github-repositories" class="project-grid"></div>
     </section>
 
     <section id="contact" aria-labelledby="contact-title">
