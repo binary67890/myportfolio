@@ -280,6 +280,10 @@ button:disabled {
   text-wrap: balance;
 }
 
+#home .hero-remaining {
+  visibility: hidden;
+}
+
 #home p {
   max-width: var(--reading-width);
   margin: var(--space-lg) auto 0;

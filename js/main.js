@@ -98,3 +98,41 @@ if ("IntersectionObserver" in window) {
     revealObserver.observe(heading);
   });
 }
+
+// 전체 문장의 줄바꿈을 유지하면서 보이는 글자 수만 늘립니다.
+function startHeroTyping() {
+  const title = document.querySelector("#home-title");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!title || reducedMotion.matches) return;
+
+  const text = title.textContent;
+  const visible = document.createTextNode("");
+  const remaining = document.createElement("span");
+  remaining.className = "hero-remaining";
+
+  // 스크린 리더에는 타이핑 중에도 완성된 제목을 제공합니다.
+  const visual = document.createElement("span");
+  visual.setAttribute("aria-hidden", "true");
+  visual.append(visible, remaining);
+  title.setAttribute("aria-label", text);
+  title.replaceChildren(visual);
+
+  let characterCount = 0;
+
+  function renderTitle() {
+    visible.data = text.slice(0, characterCount);
+    remaining.textContent = text.slice(characterCount);
+  }
+
+  function typeNextCharacter() {
+    characterCount = reducedMotion.matches ? text.length : characterCount + 1;
+    renderTitle();
+    if (characterCount < text.length) {
+      setTimeout(typeNextCharacter, 130);
+    }
+  }
+
+  typeNextCharacter();
+}
+
+startHeroTyping();
