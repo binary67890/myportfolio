@@ -384,6 +384,35 @@ main > section + section:not(#about) {
   border-top: 4px solid var(--accent);
 }
 
+#project-filters:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+#project-filters button {
+  max-width: 100%;
+  min-height: 2.75rem;
+  border-radius: 999px;
+  overflow-wrap: anywhere;
+}
+
+#project-filters button[aria-pressed="false"] {
+  background: var(--card);
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+#project-filters button[aria-pressed="false"]:hover {
+  background: var(--secondary);
+}
+
+#project-filters button[aria-pressed="true"] {
+  text-decoration: underline 2px;
+  text-underline-offset: 0.25em;
+}
+
 #projects-status:not(:empty) {
   margin-bottom: var(--space-md);
 }

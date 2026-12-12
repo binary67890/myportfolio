@@ -3,7 +3,8 @@
   const grid = document.querySelector("#github-repositories");
   const status = document.querySelector("#projects-status");
   const retry = document.querySelector("#projects-retry");
-  const state = { status: "loading", repositories: [], error: "" };
+  const filters = document.querySelector("#project-filters");
+  const state = { status: "loading", repositories: [], selectedLanguage: "", error: "" };
   const dateFormat = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul" });
 
   // GitHub가 다음 페이지를 안내할 때만 같은 API에서 다음 100개를 요청합니다.
@@ -82,18 +83,62 @@
     return card;
   }
 
+  // 빈 문자열은 전체를 뜻합니다. filter는 원본의 최신순을 그대로 유지합니다.
+  function filteredRepositories() {
+    const { repositories, selectedLanguage } = state;
+    if (!selectedLanguage) return repositories;
+    return repositories.filter(({ language }) => language === selectedLanguage);
+  }
+
+  function selectLanguage(language) {
+    if (state.status !== "success" || state.selectedLanguage === language) return;
+    state.selectedLanguage = language;
+    renderProjects();
+  }
+
+  // 목록을 새로 받은 경우에만 버튼을 만들어 선택 후에도 포커스를 유지합니다.
+  function buildFilters() {
+    const languages = new Set(state.repositories.map(({ language }) => language));
+    if (!languages.has(state.selectedLanguage)) state.selectedLanguage = "";
+
+    const counts = new Map();
+    state.repositories.forEach(({ language }) => {
+      counts.set(language, (counts.get(language) ?? 0) + 1);
+    });
+
+    filters.replaceChildren();
+    if (!languages.size) return;
+    ["", ...languages].forEach((language) => {
+      const count = language ? counts.get(language) : state.repositories.length;
+      const button = element("button", `${language || "전체"} (${count})`);
+      button.type = "button";
+      button.value = language;
+      button.setAttribute("aria-controls", grid.id);
+      button.addEventListener("click", () => selectLanguage(language));
+      filters.append(button);
+    });
+  }
+
   // 상태 안내는 갱신 중인 카드 영역 밖에서 스크린 리더에 전달합니다.
   function renderProjects() {
     const { status: phase, repositories, error } = state;
+    const visible = phase === "success" ? filteredRepositories() : [];
+    filters.hidden = phase !== "success";
+    filters.querySelectorAll("button").forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.value === state.selectedLanguage));
+    });
+
     const messages = {
       loading: "프로젝트를 불러오는 중입니다.",
-      success: `공개 저장소 ${repositories.length}개 · 최근 업데이트순`,
+      success: visible.length
+        ? `${state.selectedLanguage || "전체"} · 공개 저장소 ${repositories.length}개 중 ${visible.length}개 표시 · 최근 업데이트순`
+        : `공개 저장소 ${repositories.length}개 중 선택한 언어에 해당하는 저장소가 없습니다.`,
       empty: "등록된 공개 저장소가 없습니다.",
       error
     };
     status.textContent = messages[phase];
     retry.hidden = phase !== "error";
-    grid.replaceChildren(...repositories.map(createCard));
+    grid.replaceChildren(...visible.map(createCard));
     grid.setAttribute("aria-busy", String(phase === "loading"));
   }
 
@@ -114,6 +159,7 @@
     try {
       const rows = await fetchRepositories();
       state.repositories = rows.map(toProject).sort((a, b) => b.updated - a.updated);
+      buildFilters();
       state.status = state.repositories.length ? "success" : "empty";
     } catch (error) {
       state.error = errorMessage(error.status);
