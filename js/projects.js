@@ -64,14 +64,19 @@
     const { name, description, language, stars, updated, repository, homepage } = project;
     const card = document.createElement("article");
     const date = updated ? dateFormat.format(updated) : "미지정";
+    const metadata = document.createElement("p");
+    metadata.className = "repository-meta";
+    const languageTag = element("span", language);
+    languageTag.className = "repository-language";
+    metadata.append(languageTag, element("span", `Star ${stars}`), element("span", `최근 업데이트 ${date}`));
     card.append(
       element("h4", name),
       element("p", description),
-      element("p", `${language} · Star ${stars}`),
-      element("p", `최근 업데이트 ${date}`)
+      metadata
     );
 
     const links = document.createElement("div");
+    links.className = "repository-links";
     [[repository, "GitHub 저장소"], [homepage, "프로젝트 실행"]].forEach(([url, label]) => {
       if (!url) return;
       const link = element("a", label);
