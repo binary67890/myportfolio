@@ -2,6 +2,7 @@
   const storageKey = "myportfolio.theme";
   const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
   let themeSelect;
+  let themeToggle;
 
   // 저장된 선택이 없거나 저장소 접근이 차단되면 시스템 설정을 따릅니다.
   function loadTheme() {
@@ -31,8 +32,15 @@
 
   // 첫 화면에서는 루트에 색상을 적용하고, 메뉴가 준비되면 선택값도 맞춥니다.
   function renderTheme() {
-    document.documentElement.dataset.theme = themeState.applied;
+    document.documentElement.classList.toggle("dark", themeState.applied === "dark");
     if (themeSelect) themeSelect.value = themeState.choice;
+    if (themeToggle) themeToggle.setAttribute("aria-pressed", String(themeState.applied === "dark"));
+  }
+
+  function setTheme(choice) {
+    themeState = getThemeState(choice);
+    renderTheme();
+    saveTheme(themeState.choice);
   }
 
   renderTheme();
@@ -45,12 +53,12 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     themeSelect = document.querySelector("#theme-select");
-    themeSelect.addEventListener("change", () => {
-      themeState = getThemeState(themeSelect.value);
-      renderTheme();
-      saveTheme(themeState.choice);
+    themeToggle = document.querySelector("#theme-toggle");
+    themeSelect.addEventListener("change", () => setTheme(themeSelect.value));
+    themeToggle.addEventListener("click", () => {
+      setTheme(themeState.applied === "dark" ? "light" : "dark");
     });
     renderTheme();
-    themeSelect.hidden = false;
+    document.querySelector(".theme-controls").hidden = false;
   });
 })();

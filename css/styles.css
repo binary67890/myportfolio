@@ -45,7 +45,7 @@
   --header-max-height: min(7rem, 40vh);
 }
 
-[data-theme="dark"] {
+html.dark {
   color-scheme: dark;
   --contact-error: #ffaaa6;
   --contact-success: #91dfbc;
@@ -63,6 +63,28 @@
   --shadow: 0 0.4rem 1.25rem rgb(0 0 0 / 28%);
 }
 
+.theme-controls:not([hidden]) {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+#theme-toggle {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  padding: 0;
+}
+
+#theme-toggle:hover {
+  background: var(--secondary);
+}
+
+#theme-toggle[aria-pressed="false"] .sun,
+#theme-toggle[aria-pressed="true"] .moon {
+  display: none;
+}
+
+#theme-toggle,
 #theme-select {
   min-height: 2.75rem;
   max-width: 100%;

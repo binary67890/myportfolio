@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>비나리 | 기술로 사람을 섬기다</title>
   <script src="js/theme.js"></script>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
   <script src="js/contact.js" defer></script>
   <script src="js/projects.js" defer></script>
 </head>
@@ -27,11 +27,23 @@
         <li><a href="#contact">연락처</a></li>
       </ul>
     </nav>
-    <select id="theme-select" aria-label="화면 테마" autocomplete="off" hidden>
-      <option value="system">시스템</option>
-      <option value="light">라이트</option>
-      <option value="dark">다크</option>
-    </select>
+    <div class="theme-controls" hidden>
+      <select id="theme-select" aria-label="화면 테마" autocomplete="off">
+        <option value="system">시스템</option>
+        <option value="light">라이트</option>
+        <option value="dark">다크</option>
+      </select>
+      <button type="button" id="theme-toggle" aria-label="다크 모드" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+             stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </g>
+        </svg>
+      </button>
+    </div>
   </header>
 
   <main id="main-content" tabindex="-1">
